@@ -56,5 +56,5 @@ def build(root, out):
 if __name__ == "__main__":
     import collections, sys
     R = os.path.join(os.path.dirname(__file__), "..")
-    c = build(f"{R}/data/av2", f"{R}/results/exp0/clips_tags.json")  # E-1 used results/e_minus_1/clips_tags.json (no S-test)
+    c = build(f"{R}/data/av2", f"{R}/results/clip_eval/clips_tags.json")  # E-1 used results/pilot/clips_tags.json (no S-test)
     print(len(c), collections.Counter(x["tag"] for x in c))

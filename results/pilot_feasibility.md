@@ -15,7 +15,7 @@
 - AV2 Sensor is public without auth: `s5cmd --no-sign-request ls s3://argoverse/datasets/av2/sensor/{train,val}/` (700 + 150 logs)
 - Raw ring_front_center is about 100–118 MB/log (319 frames at 20 Hz). Every log has `city_SE3_egovehicle.feather` (about 2.6k poses over about 16 s).
 - Downloaded **all 850 train+val logs**: ring_front_center at 2 Hz (every 10th frame, 32 frames/log), resized to a 512 short side as JPEG q90, plus the ego poses. Total **2.1 GB** in `data/av2/{split}/{log}/`. Recipe: `python src/download_av2.py`
-- Clips: 16 frames (about 7.5 s) at 2 Hz, 2 per log, giving **1698 clips** (`results/e_minus_1/clips_tags.json`, with per-clip speed and yaw-rate profiles, xy and yaw)
+- Clips: 16 frames (about 7.5 s) at 2 Hz, 2 per log, giving **1698 clips** (`results/pilot/clips_tags.json`, with per-clip speed and yaw-rate profiles, xy and yaw)
 - RefAV is public (github.com/CainanD/RefAV; a copy is at ./refav). Its prompts are not used in E-1. The tags come from ego poses.
 
 ## Maneuver tags (src/tags.py)
@@ -29,7 +29,7 @@ Poses are resampled to 10 Hz with a 0.5 s smoothing filter. Rules are checked in
 
 Counts (1698 clips): cruise 857, decelerate 215, turn_right 130, accelerate 115, stop 113, turn_left 88, start 71, lane_change_left 46, lane_change_right 33, stationary 30.
 
-**Hand-check of 50 stratified clips** (pose plot, speed curve, first and last frame; `results/e_minus_1/tagcheck/page*.jpg`):
+**Hand-check of 50 stratified clips** (pose plot, speed curve, first and last frame; `results/pilot/tagcheck/page*.jpg`):
 - About 43/50 correct = **86%** overall
 - Non-lane-change tags: about 39/40 (one cruise was borderline decelerate)
 - Lane change: only about 4/10. Most false positives are gentle road curves.
@@ -73,11 +73,11 @@ Reading:
 
 ## GPU runner command (full extraction, native 512, fp16, pooled + per-pair tokens, no dense maps)
 ```
-git clone --recursive https://github.com/sudeshgm/lhf6-delta-token-driving && cd lhf6-delta-token-driving && pip install -r requirements.txt && pip install s5cmd && S5CMD=$(which s5cmd) python src/download_av2.py && python src/tags.py && python src/extract.py --logs 850 --size 512 --fp16 --device cuda --out features/full512 && python src/evaluate.py features/full512 results/e_minus_1/full512
+git clone --recursive https://github.com/sudeshgm/lhf6-delta-token-driving && cd lhf6-delta-token-driving && pip install -r requirements.txt && pip install s5cmd && S5CMD=$(which s5cmd) python src/download_av2.py && python src/tags.py && python src/extract.py --logs 850 --size 512 --fp16 --device cuda --out features/full512 && python src/evaluate.py features/full512 results/pilot/full512
 ```
 - The command needs an HF login with the DINOv3 licence accepted.
 - Outputs:
   - `data/av2` about 2.1 GB
   - `features/full512/{log}.npz`, 850 files, about 200 MB total (fp16: v2 32×1536, v3 32×768, z/zshuf 31×768)
-  - `results/e_minus_1/full512/metrics.json`
+  - `results/pilot/full512/metrics.json`
 - Expected time: about 1 h on one A100-class GPU.

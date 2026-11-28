@@ -13,7 +13,7 @@
 - 95% CIs come from a 1000× bootstrap over logs.
 - AUROC comes from logistic regression (C=.05, standardised) with GroupKFold(5) by log.
 
-**Re-run on full features:** `python src/scene_labels.py && python src/evaluate_egofixed.py features/full256 results/exp1_egofixed/full`
+**Re-run on full features:** `python src/scene_labels.py && python src/evaluate_egofixed.py features/full256 results/ego_fixed/full`
 
 ## Prevalence (positives / 760)
 - cross_traffic: 309 (.41)

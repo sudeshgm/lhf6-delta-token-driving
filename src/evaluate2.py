@@ -1,5 +1,5 @@
 """Block 2 / Exp0 evaluation on features/full256 (resumable features; evaluates whatever logs exist).
-Usage: python src/evaluate2.py features/full256 results/exp0"""
+Usage: python src/evaluate2.py features/full256 results/clip_eval"""
 import json, os, sys, numpy as np
 from sklearn.linear_model import RidgeCV, Ridge; from sklearn.model_selection import GroupKFold; from sklearn.metrics import r2_score
 CL = 16; rng = np.random.default_rng(0)
@@ -49,7 +49,7 @@ def probe(tok, key):
     return r
 if __name__ == "__main__":
     R = os.path.join(os.path.dirname(__file__), ".."); fd, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-    clips = json.load(open(f"{R}/results/exp0/clips_tags.json")); E, keep, tok = load(fd, clips)
+    clips = json.load(open(f"{R}/results/clip_eval/clips_tags.json")); E, keep, tok = load(fd, clips)
     tags = np.array([c["tag"] for c in keep]); logs = np.array([c["log"] for c in keep])
     ego = E["ctrl_ego_speed_yaw"]
     E["partial_out_delta_meanstd"] = residualise(E["delta_meanstd"], ego, logs)
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     res = {"n_clips": len(keep), "n_logs": len(set(logs)), "tag_counts": {k: int(v) for k, v in zip(*np.unique(tags, return_counts=True))},
            "retrieval": {k: summarise(hits(v, tags, logs), tags, logs) for k, v in E.items()},
            "probe_R2": {k: probe(tok, k) for k in ["raw", "B", "B_resid", "C"]}}
-    dyn = json.load(open(f"{R}/results/exp0/dyn_labels.json")); cross = np.array([dyn[c["clip"]]["cross"] for c in keep])
+    dyn = json.load(open(f"{R}/results/clip_eval/dyn_labels.json")); cross = np.array([dyn[c["clip"]]["cross"] for c in keep])
     msp = np.array([np.mean(c["speed"]) for c in keep]); myr = np.array([np.abs(c["yaw_rate"]).max() for c in keep])
     subsets = {"ego_stationary(mean v<0.5)": msp < 0.5, "fast_cruise(mean v>10, |yr|<0.05; no clip >15 m/s)": (msp > 10) & (myr < 0.05), "all": np.ones(len(keep), bool)}
     res["cross_traffic_retrieval"] = {}

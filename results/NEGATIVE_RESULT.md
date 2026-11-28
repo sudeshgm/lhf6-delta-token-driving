@@ -22,6 +22,6 @@
 - Everything ran on CPU at 256 px, while DeltaTok's native resolution is 512 px. Lens distortion was ignored in F.
 - No HD map and no RefAV: the ego lane is approximated as |lateral| < 1.8 m. The cut-in label is noisy, since ego lane changes can trigger it.
 - Lane-change tag precision is about 80% (S-test, 16/20 hand-checked). Other ego tags are about 98%.
-- Results come from a partial snapshot: n=760 clips / 380 logs out of 1698 / 850. A full-run re-evaluation is pending and will be auto-pushed to `results/exp0/full/` and `results/exp1_egofixed/full/` (with `VERDICT.txt`).
+- Results come from a partial snapshot: n=760 clips / 380 logs out of 1698 / 850. A full-run re-evaluation is pending and will be auto-pushed to `results/clip_eval/full/` and `results/ego_fixed/full/` (with `VERDICT.txt`).
 
-Details: `results/exp-1_block1_feasibility.md`, `results/exp0/`, `results/exp1_egofixed/`.
+Details: `results/pilot_feasibility.md`, `results/clip_eval/`, `results/ego_fixed/`.

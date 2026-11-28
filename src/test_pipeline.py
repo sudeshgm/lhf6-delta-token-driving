@@ -2,7 +2,7 @@
 import os, sys, json, numpy as np; sys.path.insert(0, os.path.dirname(__file__)); from evaluate import clip_embeddings, recall, probe
 R = os.path.join(os.path.dirname(__file__), "..")
 def test_all():
-    clips = json.load(open(f"{R}/results/e_minus_1/clips_tags.json")); E, keep, tok = clip_embeddings(f"{R}/features/unit", clips)
+    clips = json.load(open(f"{R}/results/pilot/clips_tags.json")); E, keep, tok = clip_embeddings(f"{R}/features/unit", clips)
     assert len(keep) == 20
     assert E["delta_mean"].shape == (20, 768) and E["delta_meanstd"].shape == (20, 1536) and E["meanpool_dinov2"].shape == (20, 1536)
     assert all(t[0].shape == (15, 768) for t in tok) and all(np.isfinite(v).all() for v in E.values())

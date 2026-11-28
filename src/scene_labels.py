@@ -40,10 +40,10 @@ def clip_labels(g, t0, t1):
     L["cut_in"], L["oncoming_turn"] = ci, on
     return L
 if __name__ == "__main__":
-    R = os.path.join(os.path.dirname(__file__), ".."); clips = json.load(open(f"{R}/results/exp0/clips_tags.json")); out = {}
+    R = os.path.join(os.path.dirname(__file__), ".."); clips = json.load(open(f"{R}/results/clip_eval/clips_tags.json")); out = {}
     for log in sorted({c["log"] for c in clips}):
         g = log_tracks(glob.glob(f"{R}/data/av2/*/{log}")[0])
         for c in [c for c in clips if c["log"] == log]:
             ts = [int(os.path.basename(f)[:-4]) for f in c["frames"]]; out[c["clip"]] = clip_labels(g, ts[0], ts[-1])
-    json.dump(out, open(f"{R}/results/exp1_egofixed/scene_labels.json", "w"))
+    json.dump(out, open(f"{R}/results/ego_fixed/scene_labels.json", "w"))
     print({k: sum(v[k] for v in out.values()) for k in next(iter(out.values()))}, len(out))
