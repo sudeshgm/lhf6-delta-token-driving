@@ -1,4 +1,4 @@
-Partial Exp0 eval: snapshot of 380 completed logs (760 clips) taken 2026-10-21 ~08:50 IST while extraction continued. Files modified in the last minute were skipped and each npz was load-checked. Same protocol as interim (results/exp0/README.md). Lane-change tag precision is unchanged (S-test, 16/20 = 80%).
+Partial Exp0 eval: snapshot of 380 completed logs (760 clips) taken 2026-10-21 ~08:50 IST while extraction continued. Files modified in the last minute were skipped and each npz was load-checked. Same protocol as interim (results/clip_eval/README.md). Lane-change tag precision is unchanged (S-test, 16/20 = 80%).
 Changes vs the n=414 interim:
 - C's cross-traffic lead on "all" disappeared (.543 vs meanpool .586 / raw .574).
 - B now ties raw on maneuver tags.

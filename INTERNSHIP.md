@@ -1,4 +1,4 @@
-# Internship project — Summarising a drive one token per frame
+# Internship project: Summarising a drive one token per frame
 
 **Duration** 3 months · **Hardware** one 16 GB GPU · **Data** open-source datasets only
 
@@ -10,11 +10,11 @@ Video is expensive to represent because almost every method turns each frame int
 numbers, then has to deal with thousands of frames. A recent idea sidesteps this neatly: instead
 of describing each frame, describe only **what changed** since the previous one, and compress that
 change into a single vector per frame. A whole video becomes a short sequence rather than a large
-grid, roughly a thousandfold reduction, and it still performs well on forecasting tasks — because
+grid, roughly a thousandfold reduction, and it still performs well on forecasting tasks, because
 most of a scene does not change and re-describing it every frame is wasted effort.
 
 That idea was demonstrated on general video over short horizons. You will find out whether it
-works as a compact summary of **driving** footage — good enough to group similar situations
+works as a compact summary of **driving** footage, good enough to group similar situations
 together and search for them.
 
 There is a specific reason this is not obvious, and it is the heart of the project. In a driving
@@ -41,7 +41,7 @@ per frame, on frozen features, is cheap enough to run over a whole archive.
 - Any driving dataset.
 
 **Not needed**
-- Generative modelling experience — this project uses the representation, not the generator.
+- Generative modelling experience. This project uses the representation, not the generator.
 
 ## 4. What you will build
 
@@ -58,12 +58,12 @@ per frame, on frozen features, is cheap enough to run over a whole archive.
 - Pixel-level reconstruction quality.
 - Training the vision backbone.
 
-## 5. Getting started — week 0
+## 5. Getting started: week 0
 
 **Reading**
-1. *A Frame is Worth One Token: Efficient Generative World Modeling* — the representation you are
+1. *A Frame is Worth One Token: Efficient Generative World Modeling*, the representation you are
    adapting.
-2. A short refresher on epipolar geometry — the fundamental matrix and what the Sampson distance
+2. A short refresher on epipolar geometry: the fundamental matrix and what the Sampson distance
    measures. You will use this rather than a simpler planar model, for reasons explained below.
 3. Documentation for the driving datasets you will use.
 
@@ -94,15 +94,15 @@ central problem on day five, which is exactly where you want to find it.
 | 4–5 | Compensate for our own motion. Use epipolar geometry rather than a single planar transform: driving forward past buildings and poles produces parallax that a planar model cannot explain, and fitting one anyway will mark every building as a moving object. |
 | 6 | Compare all three variants on retrieval. **M2** |
 | 7–8 | Full retrieval and clustering evaluation, with comparison methods: average of frame features, single middle frame only, simple hand-crafted motion statistics, and a frozen image-text baseline. |
-| 9 | Control experiments — shuffle the change sequence (does order matter?), and a one-dimensional baseline using nothing but our own speed over time. If that alone does well, say so; it is important information. **M3** |
-| 10 | Index short and long recordings together. Check whether long recordings are systematically favoured or ignored — a known weakness of representations that depend on input length. |
+| 9 | Control experiments: shuffle the change sequence (does order matter?), and a one-dimensional baseline using nothing but our own speed over time. If that alone does well, say so; it is important information. **M3** |
+| 10 | Index short and long recordings together. Check whether long recordings are systematically favoured or ignored, a known weakness of representations that depend on input length. |
 | 11 | Storage against accuracy, versus the alternatives. |
 | 12 | Report, presentation, handover. **M4** |
 
 ## 8. What you will deliver
 
 1. **Tokeniser and evaluation code.**
-2. **The ego-motion analysis** — how much of the representation is our own movement, and how well
+2. **The ego-motion analysis:** how much of the representation is our own movement, and how well
    compensation removes it. This is likely the most useful single result.
 3. **Retrieval and clustering results** against all comparison methods.
 4. **Report, 10–15 pages**, with a recommendation on whether this representation is worth using
@@ -128,6 +128,6 @@ central problem on day five, which is exactly where you want to find it.
 ## 11. What you will take away
 
 Experience taking a representation from one domain and finding out honestly whether it transfers
-to another — including the diagnostic work of identifying what it is *really* encoding. Practical
+to another, including the diagnostic work of identifying what it is *really* encoding. Practical
 multi-view geometry. And a good example of why the first plot you make (change against speed)
 often matters more than the last one.

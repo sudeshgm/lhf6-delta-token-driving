@@ -1,5 +1,5 @@
 """Clip embeddings, LOO cosine Recall@k on maneuver tags, controls, ridge probes.
-Usage: python src/evaluate.py features/pilot results/e_minus_1/pilot"""
+Usage: python src/evaluate.py features/pilot results/pilot/pilot"""
 import json, os, sys, glob, numpy as np
 from sklearn.linear_model import RidgeCV; from sklearn.model_selection import GroupKFold; from sklearn.metrics import r2_score
 CL = 16
@@ -39,7 +39,7 @@ def probe(tok):
     return res
 if __name__ == "__main__":
     R = os.path.join(os.path.dirname(__file__), ".."); fd, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-    clips = json.load(open(f"{R}/results/e_minus_1/clips_tags.json")); E, keep, tok = clip_embeddings(fd, clips)
+    clips = json.load(open(f"{R}/results/pilot/clips_tags.json")); E, keep, tok = clip_embeddings(fd, clips)
     tags = np.array([c["tag"] for c in keep]); logs = np.array([c["log"] for c in keep])
     vals, cnt = np.unique(tags, return_counts=True)
     res = {"n_clips": len(keep), "tag_counts": dict(zip(vals.tolist(), cnt.tolist())), "chance_R@1_majority": float(cnt.max() / cnt.sum()),

@@ -2,12 +2,12 @@
 
 **Status:** INTERIM, covering 414 clips from 207 logs. Full extraction (850 logs) is still running detached:
 - `src/extract2.py`, 2 shards, resumable, one npz per log in `features/full256/`
-- `./lhf6_finalize.sh` will write `results/exp0/full/metrics.json` and push automatically
+- `./lhf6_finalize.sh` will write `results/clip_eval/full/metrics.json` and push automatically
 
 **Protocol**
 - Leave-one-out cosine retrieval, excluding neighbours from the same log
 - 95% CIs from a cluster bootstrap over logs (1000 resamples)
-- Tags come from `results/exp0/clips_tags.json`, which includes the S-test for lane changes
+- Tags come from `results/clip_eval/clips_tags.json`, which includes the S-test for lane changes
 
 ## Compensation method (epipolar, no homography)
 - F is computed per pair from the **known AV2 ego pose + calibration**: E=[t]x R between camera poses, F = K^-T E K^-1. K is adjusted for our crop/resize; distortion is ignored. All logs used pose.

@@ -1,4 +1,4 @@
-# WORKING RESEARCH NOTE — LHF-6
+# Working research note: LHF-6
 
 ## Delta tokens as a variable-length driving scenario representation
 
@@ -36,35 +36,35 @@ C3 is the most likely actual finding and, if it holds, is the paper's method con
 
 ## 4. Experiments, kill-first
 
-### 4.1 Experiment −1 — three days
+### 4.1 Experiment −1 (three days)
 Delta tokens over 2,000 AV2 clips; maneuver-tag retrieval vs mean-pooled DINOv2.
 **Stop rule:** no win, and no win after ego compensation → the premise fails for driving; stop.
 
-### 4.2 Experiment 0 — the ego-motion confound, one week
+### 4.2 Experiment 0: the ego-motion confound, one week
 This is the whole risk of the project, so it is the whole of Experiment 0.
 1. Probe the delta sequence for ego speed and yaw rate (H2). If R² is high, the token is an
    odometer.
 2. Build three variants: raw delta, delta after homography/epipolar ego compensation, and delta
    restricted to independently-moving regions. The epipolar formulation matters here for the same
-   reason it does in `../../vjepa_temporal/`: forward translation over 3D structure produces
+   reason it does in the V-JEPA temporal note: forward translation over 3D structure produces
    parallax that no single homography explains, so RANSAC on a homography will label every
    building as a moving agent.
 3. **Ego-stationary control set.** Clips where the ego is stopped at a light with cross traffic.
    Raw deltas should work well here and badly on highway cruising; if that pattern appears, C3 is
    confirmed cheaply.
 
-### 4.3 Experiment 1 — retrieval and clustering (C1)
+### 4.3 Experiment 1: retrieval and clustering (C1)
 Retrieval by maneuver tag and by RefAV prompt; clustering purity against RefAV's atomic-function
 activations. Baselines: mean-pooled frame features, first/middle/last frame only, hand-crafted
-kinematics, and the frozen-CLIP baseline from `../p1_scenario_embedding/`.
+kinematics, and the frozen-CLIP baseline from the P1 scenario-embedding work.
 
-### 4.4 Experiment 2 — length invariance (C2, H4)
+### 4.4 Experiment 2: length invariance (C2, H4)
 Index 15 s AV2 logs and multi-minute nuPlan logs together. Query with a fixed-length clip and
-measure whether long logs are systematically over- or under-retrieved — a well-known failure of
+measure whether long logs are systematically over- or under-retrieved, a well-known failure of
 length-sensitive representations that no CVPR 2026 video paper reports because none of them
 handles variable length.
 
-### 4.5 Experiment 3 — storage/accuracy frontier (H5)
+### 4.5 Experiment 3: storage/accuracy frontier (H5)
 Bytes per second of video vs Recall@1, against frame-feature and keyframe baselines. This is the
 plot that connects to the missing index literature (2 papers in 4,042 mention ANN indexing).
 
@@ -73,7 +73,7 @@ plot that connects to the missing index literature (2 papers in 4,042 mention AN
 - **Shuffled-delta control.** Shuffle the delta sequence. If retrieval survives, order does not
   matter and the representation is a bag of changes.
 - **Ego-speed-only control.** A 1-D feature: the ego speed profile. Embarrassing if competitive,
-  and it may well be — say so if it is.
+  and it may well be. Say so if it is.
 
 ## 5. Risk register
 
@@ -99,8 +99,8 @@ plot that connects to the missing index literature (2 papers in 4,042 mention AN
 | 0 (3 days) | Exp −1 retrieval vs mean pooling. | No win after one compensation attempt → stop. |
 | 1 | Exp 0 ego-motion confound in full; three delta variants; ego-stationary control. | Odometer, uncorrectable → stop. |
 | 2–3 | Exp 1 retrieval/clustering; all negative controls. | Ego-speed control competitive → harden the task. |
-| 4 | Exp 2 length invariance; Exp 3 storage frontier. | — |
-| 5–6 | Writing; integration path into P1. | — |
+| 4 | Exp 2 length invariance; Exp 3 storage frontier. | |
+| 5–6 | Writing; integration path into P1. | |
 
 ## 8. Title directions
 
@@ -109,5 +109,5 @@ plot that connects to the missing index literature (2 papers in 4,042 mention AN
 
 ## 9. Non-goals
 
-Generative world modelling — that is the original paper. Beating video-LLMs on VQA. Pixel-level
+Generative world modelling: that is the original paper. Beating video-LLMs on VQA. Pixel-level
 reconstruction quality.

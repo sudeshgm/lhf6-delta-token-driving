@@ -1,6 +1,6 @@
 """Exp1 ego-fixed evaluation. Scene labels (src/scene_labels.py), retrieval restricted to the same ego bin
 (ego maneuver tag x speed tercile), same-log excluded; log-bootstrap CIs; logistic-probe AUROC (GroupKFold by log); kill rule.
-Usage: python src/evaluate_egofixed.py <feature_dir> <out_dir>   (e.g. ./lhf6_snap results/exp1_egofixed  or  features/full256 results/exp1_egofixed/full)"""
+Usage: python src/evaluate_egofixed.py <feature_dir> <out_dir>   (e.g. ./lhf6_snap results/ego_fixed  or  features/full256 results/ego_fixed/full)"""
 import json, os, sys, numpy as np
 from sklearn.linear_model import LogisticRegression; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GroupKFold; from sklearn.metrics import roc_auc_score
@@ -24,11 +24,11 @@ def auroc(X, y, logs):
     return round(float(roc_auc_score(y, p)), 3)
 if __name__ == "__main__":
     R = os.path.join(os.path.dirname(__file__), ".."); fd, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-    clips = json.load(open(f"{R}/results/exp0/clips_tags.json")); E, keep, _ = load(fd, clips)
+    clips = json.load(open(f"{R}/results/clip_eval/clips_tags.json")); E, keep, _ = load(fd, clips)
     E["concat_ego+delta"] = np.concatenate([zblock(E["ctrl_ego_speed_yaw"]), zblock(E["delta_meanstd"])], 1)
     logs = np.array([c["log"] for c in keep]); msp = np.array([np.mean(c["speed"]) for c in keep])
     terc = np.digitize(msp, np.percentile(msp, [33.3, 66.7])); bins = np.array([f"{c['tag']}|{t}" for c, t in zip(keep, terc)])
-    SL = json.load(open(f"{R}/results/exp1_egofixed/scene_labels.json")); labs = list(next(iter(SL.values())))
+    SL = json.load(open(f"{R}/results/ego_fixed/scene_labels.json")); labs = list(next(iter(SL.values())))
     res = {"n_clips": len(keep), "n_logs": len(set(logs)), "n_ego_bins": len(set(bins)), "prevalence": {}, "dropped": [], "retrieval": {}, "auroc": {}}
     for L in labs:
         y = np.array([SL[c["clip"]][L] for c in keep]).astype(int); res["prevalence"][L] = [int(y.sum()), round(float(y.mean()), 3)]

@@ -3,7 +3,7 @@
   cross    : >=1 such track whose velocity is crossing (|cos(angle to ego heading)| < 0.5)"""
 import json, os, glob, numpy as np, pandas as pd
 from scipy.spatial.transform import Rotation as Rot
-R = os.path.join(os.path.dirname(__file__), ".."); clips = json.load(open(f"{R}/results/exp0/clips_tags.json")); out = {}
+R = os.path.join(os.path.dirname(__file__), ".."); clips = json.load(open(f"{R}/results/clip_eval/clips_tags.json")); out = {}
 for log in sorted({c["log"] for c in clips}):
     d = glob.glob(f"{R}/data/av2/*/{log}")[0]; a = pd.read_feather(f"{d}/annotations.feather"); p = pd.read_feather(f"{d}/city_SE3_egovehicle.feather").drop_duplicates("timestamp_ns").set_index("timestamp_ns")
     p = p.loc[p.index.intersection(a.timestamp_ns.unique())]; Rm = Rot.from_quat(p[["qx", "qy", "qz", "qw"]].values)
@@ -18,5 +18,5 @@ for log in sorted({c["log"] for c in clips}):
     for c in [c for c in clips if c["log"] == log]:
         ts = [int(os.path.basename(f)[:-4]) for f in c["frames"]]; w = a[(a.timestamp_ns >= ts[0]) & (a.timestamp_ns <= ts[-1]) & a.infov]
         out[c["clip"]] = dict(n_moving=int(w[w.moving].track_uuid.nunique()), cross=bool(w[w.cross].track_uuid.nunique() > 0), n_cross=int(w[w.cross].track_uuid.nunique()))
-json.dump(out, open(f"{R}/results/exp0/dyn_labels.json", "w")); v = list(out.values())
+json.dump(out, open(f"{R}/results/clip_eval/dyn_labels.json", "w")); v = list(out.values())
 print(len(v), "cross frac", np.mean([x["cross"] for x in v]), "n_moving median", np.median([x["n_moving"] for x in v]))
