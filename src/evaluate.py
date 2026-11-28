@@ -1,5 +1,5 @@
 """Clip embeddings, LOO cosine Recall@k on maneuver tags, controls, ridge probes.
-Usage: python src/evaluate.py features/pilot results/pilot/pilot"""
+Usage: python src/evaluate.py features/pilot results/pilot/cpu200"""
 import json, os, sys, glob, numpy as np
 from sklearn.linear_model import RidgeCV; from sklearn.model_selection import GroupKFold; from sklearn.metrics import r2_score
 CL = 16
